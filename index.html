@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مینی پروژه ۳: سیستم لجستیک تعاملی</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #212121;
+            --bg-card: #2E2E2E;
+            --text-primary: #E0E0E0;
+            --text-secondary: #9E9E9E;
+            --accent-main: #82AAFF;
+            --accent-light: #C792EA;
+            --border-color: #1E1E1E;
+            --note-bg: rgba(130, 170, 255, 0.1);
+            --note-text: #E0E0E0;
+            --note-border: #82AAFF;
+        }
+
+        body.light-mode {
+            --bg-primary: #FAFAFA;
+            --bg-card: #FFFFFF;
+            --text-primary: #212121;
+            --text-secondary: #616161;
+            --accent-main: #2962FF;
+            --accent-light: #7C4DFF;
+            --border-color: #E0E0E0;
+            --note-bg: rgba(41, 98, 255, 0.05);
+            --note-text: #212121;
+            --note-border: #2962FF;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container-wrapper {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        nav {
+            background-color: var(--bg-card);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 0.75rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 10px -1px rgba(0, 0, 0, 0.2), 0 2px 8px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        nav h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        @media (min-width: 768px) {
+            nav h1 {
+                margin-bottom: 0;
+            }
+        }
+
+        nav .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-right: auto;
+            margin-left: 1.5rem;
+        }
+
+        nav .nav-links a {
+            color: var(--text-secondary);
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        nav .nav-links a:hover {
+            color: var(--accent-main);
+        }
+
+        .theme-switch-button {
+            background-color: var(--accent-main);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-switch-button:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.2), 0 2px 8px -1px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .card:hover {
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.25), 0 5px 8px -3px rgba(0, 0, 0, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .section-heading {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-main);
+            display: inline-block;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .sub-heading {
+            font-size: 1.625rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.25rem;
+            border-bottom: 1px solid var(--accent-light);
+        }
+
+        .attribute-list {
+            list-style-type: none;
+            padding-right: 1.5rem;
+            margin-bottom: 1rem;
+            line-height: 2;
+        }
+
+        .attribute-list li {
+            position: relative;
+            margin-bottom: 0.75rem;
+            padding-right: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .attribute-list li::before {
+            content: "•";
+            position: absolute;
+            right: 0;
+            color: var(--accent-main);
+            font-weight: bold;
+            font-size: 1.2em;
+            line-height: 1;
+        }
+
+        .note {
+            background-color: var(--note-bg);
+            border-right: 5px solid var(--note-border);
+            padding: 1.25rem;
+            border-radius: 0.5rem;
+            margin-top: 1.5rem;
+            color: var(--note-text);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .emphasis {
+            font-weight: 700;
+            color: var(--accent-light);
+        }
+
+        header p,
+        footer {
+            color: var(--text-secondary);
+        }
+
+        code {
+            background-color: var(--note-bg);
+            color: var(--accent-main);
+            padding: 0.2em 0.4em;
+            border-radius: 0.25em;
+            font-family: 'Vazirmatn', monospace;
+            font-size: 0.9em;
+            direction: ltr;
+            display: inline-block;
+        }
+        
+        pre {
+            background-color: var(--note-bg);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            direction: ltr;
+        }
+
+        @media (max-width: 767px) {
+            nav .nav-links {
+                width: 100%;
+                justify-content: center;
+                margin-left: 0;
+                margin-right: 0;
+                margin-top: 1rem;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <h1>مینی پروژه شماره سه</h1>
+        <div class="nav-links">
+            <a href="#section-objective">هدف</a>
+            <a href="#section-setup">بخش ۱: آماده‌سازی</a>
+            <a href="#section-persistence">بخش ۲: ذخیره‌سازی داده</a>
+            <a href="#section-menu">بخش ۳: منوی تعاملی</a>
+        </div>
+        <button id="theme-toggle" class="theme-switch-button">
+            <i class="fas fa-sun" id="theme-icon"></i>
+        </button>
+    </nav>
+
+    <div class="container-wrapper">
+        <header class="text-center py-8">
+            <h1 class="text-4xl font-extrabold mb-4">سیستم لجستیک تعاملی و ماندگاری داده</h1>
+        </header>
+
+        <section class="card" id="section-objective">
+            <h2 class="section-heading">هدف پروژه</h2>
+            <p class="leading-relaxed mb-4">
+                به آخرین مینی‌پروژه خوش آمدید! در این بخش، تمام آموخته‌های خود از پروژه‌های ۱ و ۲ را برای ساخت یک اپلیکیشن کامل و تعاملی به کار می‌گیرید. تمرکز بر دو حوزه کلیدی خواهد بود که برای نرم‌افزارهای دنیای واقعی ضروری هستند:
+            </p>
+            <ul class="attribute-list">
+                <li><span class="emphasis">ماندگاری داده (Data Persistence)</span>: قابلیتی برای ذخیره وضعیت فعلی سیستم لجستیک خود در یک فایل و بارگذاری مجدد آن. این یعنی می‌توانید برنامه را ببندید و بعداً بدون از دست دادن شهرها، بسته‌ها و کامیون‌های ایجاد شده، کار خود را از سر بگیرید.</li>
+                <li><span class="emphasis">رابط کاربری (User Interface)</span>: ساخت یک منوی متنی ساده و سلسله‌مراتبی که به کاربر اجازه می‌دهد با تمام قابلیت‌های <code>LogisticsManager</code> شما تعامل داشته باشد.</li>
+            </ul>
+        </section>
+
+        <section class="card" id="section-setup">
+            <h2 class="section-heading">بخش ۱: آماده‌سازی محیط</h2>
+            <p class="leading-relaxed mb-4">
+                مانند پروژه دوم، اولین قدم این است که تمام کدهای تکمیل‌شده خود از پروژه‌های قبلی را به اینجا بیاورید.
+            </p>
+            <div class="note">
+                <p class="font-bold">وظیفه شما:</p>
+                <p>تمام تعاریف کلاس‌های تکمیل‌شده خود از مینی‌پروژه ۲ را در سلول کد مربوطه کپی کنید. این شامل کلاس‌های <code>City</code>، <code>Package</code>، <code>Container</code>، <code>Truck</code> و زیرکلاس‌های آن‌ها، و همچنین کلاس کامل <code>LogisticsManager</code> شما می‌شود.</p>
+            </div>
+        </section>
+
+        <section class="card" id="section-persistence">
+            <h2 class="section-heading">بخش ۲: پیاده‌سازی ماندگاری داده</h2>
+            <p class="leading-relaxed mb-4">
+                کلاس <code>LogisticsManager</code> شما تمام داده‌های مهم را نگهداری می‌کند. اگر برنامه را مجدداً راه‌اندازی کنید، این داده‌ها از بین می‌روند. ما این مشکل را با افزودن متدهایی برای ذخیره داده‌ها در یک فایل و بارگذاری مجدد آن‌ها حل خواهیم کرد.
+            </p>
+            <p>شما در انتخاب فرمت ذخیره‌سازی داده آزاد هستید. گزینه‌های رایج عبارتند از:</p>
+            <ul class="attribute-list">
+                <li><span class="emphasis">JSON</span>: فرمتی خوانا برای انسان که به خوبی با دیکشنری‌های پایتون منطبق است.</li>
+                <li><span class="emphasis">CSV</span>: فرمت متنی ساده، مناسب برای داده‌های جدولی. ممکن است به فایل‌های جداگانه برای شهرها، بسته‌ها و غیره نیاز داشته باشید.</li>
+                <li><span class="emphasis">فایل متنی ساده (.txt)</span>: یک فرمت سفارشی که خودتان طراحی می‌کنید.</li>
+            </ul>
+             <h3 class="sub-heading">چالش: ذخیره و بارگذاری اشیاء سفارشی</h3>
+             <p>شما نمی‌توانید مستقیماً یک شیء <code>City</code> یا <code>Truck</code> را در یک فایل ذخیره کنید. ابتدا باید آن را <span class="emphasis">سریالایز (serialize)</span> کنید—یعنی آن را به یک فرمت پایه (مانند دیکشنری یا یک ردیف متنی) تبدیل کنید. سپس، هنگام بارگذاری داده‌ها، باید آن را <span class="emphasis">دی‌سریالایز (deserialize)</span> کنید—یعنی اشیاء خود را از آن فرمت بازسازی کنید.</p>
+            <div class="note">
+                 <p class="font-bold">وظیفه شما:</p>
+                 <p>دو متد جدید به کلاس <code>LogisticsManager</code> خود اضافه کنید: <code>save_data(filepath)</code> و <code>load_data(filepath)</code>.</p>
+            </div>
+        </section>
+
+        <section class="card" id="section-menu">
+            <h2 class="section-heading">بخش ۳: ساخت منوی تعاملی سلسله‌مراتبی</h2>
+            <p class="leading-relaxed mb-4">
+                اکنون، یک رابط کاربرپسند برای کنترل سیستم خود ایجاد می‌کنیم. به جای یک لیست طولانی از گزینه‌ها، شما یک <span class="emphasis">منوی سلسله‌مراتبی</span> ایجاد خواهید کرد. یک منوی اصلی به زیرمنوهایی برای مدیریت شهرها، بسته‌ها و غیره منتهی می‌شود.
+            </p>
+            <h3 class="sub-heading">ساختار منوی نمونه:</h3>
+            <pre><code>
+--- Main Menu ---
+1. Manage Cities
+2. Manage Packages
+...
+8. Save Data
+9. Load Data
+0. Exit
+Enter your choice: 1
+
+--- City Management ---
+1. Add a new City
+2. View all Cities
+...
+9. Return to Main Menu
+Enter your choice:
+            </code></pre>
+            <div class="note">
+                <p class="font-bold">وظیفه شما:</p>
+                <p>یک تابع <code>main_menu()</code> ایجاد کنید که حلقه اصلی برنامه را اجرا می‌کند. این تابع باید منوی اصلی را نمایش دهد و بر اساس ورودی کاربر، یک عمل را انجام دهد یا وارد یک زیرمنو شود. هر زیرمنو باید شامل تمام عملیات مربوط به آن موجودیت باشد.</p>
+            </div>
+        </section>
+
+        <footer class="text-center py-8 text-gray-500 text-sm">
+            <p>این سند برای پروژه نهایی سیستم لجستیک تعاملی ایجاد شده است.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const body = document.body;
+
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light-mode') {
+                body.classList.add('light-mode');
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            } else {
+                body.classList.remove('light-mode');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                if (body.classList.contains('light-mode')) {
+                    body.classList.remove('light-mode');
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    localStorage.setItem('theme', 'dark-mode');
+                } else {
+                    body.classList.add('light-mode');
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    localStorage.setItem('theme', 'light-mode');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
